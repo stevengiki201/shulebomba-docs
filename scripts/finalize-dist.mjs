@@ -196,7 +196,7 @@ if (fs.existsSync(fallbackSource)) {
 
 const htmlFiles = fs
   .readdirSync(dist)
-  .filter((file) => file.endsWith('.html') && file !== 'index.html' && file !== '404.html');
+  .filter((file) => file.endsWith('.html') && file !== 'index.html' && file !== '404.html' && !file.startsWith('google') && !file.startsWith('BingSiteAuth'));
 
 for (const file of htmlFiles) {
   const base = file.replace(/\.html$/, '');
