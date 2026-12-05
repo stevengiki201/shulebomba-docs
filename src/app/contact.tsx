@@ -24,7 +24,7 @@ export default function ContactScreen() {
       <Seo
         title="Contact"
         path="/contact"
-        description="Contact the ShuleBomba developer on GitHub, report a documentation issue or get the app support contact from the Google Play listing."
+        description="Contact the ShuleBomba developer on GitHub or LinkedIn, report a documentation issue or get the app support contact from the Google Play listing."
       />
       <PageHero
         eyebrow="Contact"

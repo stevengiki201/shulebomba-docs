@@ -22,6 +22,7 @@ export const SITE = {
   github: 'https://github.com/stevengiki201',
   linkedin: 'https://www.linkedin.com/in/steven-giki-704334399/',
   repo: 'https://github.com/stevengiki201/shulebomba-docs',
+  readme: 'https://github.com/stevengiki201/shulebomba-docs/blob/main/README.md',
   issues: 'https://github.com/stevengiki201/shulebomba-docs/issues',
   developer: {
     name: 'Steven Fabian Giki',

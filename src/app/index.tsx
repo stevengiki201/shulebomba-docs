@@ -95,6 +95,7 @@ export default function HomeScreen() {
             '@type': 'Person',
             name: SITE.developer.name,
             url: SITE.developer.github,
+            sameAs: [SITE.developer.github, SITE.developer.linkedin],
           },
           offers: {
             '@type': 'Offer',

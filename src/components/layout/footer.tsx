@@ -90,6 +90,11 @@ export function Footer() {
                 <Text style={[styles.bottomLink, { color: theme.textSoft }]}>Source</Text>
               </Pressable>
             </Link>
+            <Link href={SITE.readme} target="_blank" rel="noreferrer" asChild>
+              <Pressable accessibilityRole="link">
+                <Text style={[styles.bottomLink, { color: theme.textSoft }]}>README</Text>
+              </Pressable>
+            </Link>
           </View>
         </View>
       </View>
