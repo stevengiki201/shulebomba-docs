@@ -207,7 +207,7 @@ The Expo web export writes to `dist/`. The post-export script:
 
 - injects page metadata and social tags,
 - creates nested `index.html` files for extensionless routes,
-- generates `404.html` and `_sitemap/index.html`,
+- generates `404.html`, `sitemap.xml`, `sitemap-index.xml` and `_sitemap/index.html`,
 - keeps the GitHub Pages base path at `/shulebomba-docs`.
 
 Deploy the contents of `dist/` to the GitHub Pages target for this repository. The site is configured for the base path `/shulebomba-docs`, so local URLs look like `http://localhost:8081/shulebomba-docs/`.

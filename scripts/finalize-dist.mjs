@@ -118,6 +118,21 @@ const ROUTES = [
   },
 ];
 
+const SITEMAP_OPTIONS = {
+  '/': { changefreq: 'monthly', priority: '1.0' },
+  '/about': { changefreq: 'monthly', priority: '0.7' },
+  '/features': { changefreq: 'monthly', priority: '0.8' },
+  '/how-it-works': { changefreq: 'monthly', priority: '0.8' },
+  '/user-guide': { changefreq: 'monthly', priority: '0.9' },
+  '/attendance': { changefreq: 'monthly', priority: '0.8' },
+  '/student-management': { changefreq: 'monthly', priority: '0.8' },
+  '/academic-records': { changefreq: 'monthly', priority: '0.8' },
+  '/downloads': { changefreq: 'monthly', priority: '0.8' },
+  '/privacy': { changefreq: 'yearly', priority: '0.5' },
+  '/faq': { changefreq: 'monthly', priority: '0.7' },
+  '/contact': { changefreq: 'yearly', priority: '0.6' },
+};
+
 function escapeHtml(value) {
   return String(value)
     .replace(/&/g, '&amp;')
@@ -208,6 +223,38 @@ for (const file of htmlFiles) {
     console.log(`created ${base}/index.html`);
   }
 }
+
+const sitemapLastmod = new Date().toISOString().slice(0, 10);
+const sitemapUrls = ROUTES.map((route) => {
+  const options = SITEMAP_OPTIONS[route.path] ?? { changefreq: 'monthly', priority: '0.5' };
+  const loc = route.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${route.path}`;
+  return [
+    '  <url>',
+    `    <loc>${loc}</loc>`,
+    `    <lastmod>${sitemapLastmod}</lastmod>`,
+    `    <changefreq>${options.changefreq}</changefreq>`,
+    `    <priority>${options.priority}</priority>`,
+    '  </url>',
+  ].join('\n');
+}).join('\n');
+
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${sitemapUrls}
+</urlset>
+`;
+fs.writeFileSync(path.join(dist, 'sitemap.xml'), sitemap);
+
+const sitemapIndex = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <sitemap>
+    <loc>${SITE_URL}/sitemap.xml</loc>
+    <lastmod>${sitemapLastmod}</lastmod>
+  </sitemap>
+</sitemapindex>
+`;
+fs.writeFileSync(path.join(dist, 'sitemap-index.xml'), sitemapIndex);
+console.log('wrote sitemap.xml and sitemap-index.xml');
 
 fs.writeFileSync(path.join(dist, '.nojekyll'), '');
 console.log('finalized dist for GitHub Pages');
